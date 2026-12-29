@@ -1,3 +1,5 @@
+> 🇵🇹 Português | 🇬🇧 [Read in English](README.en.md)
+
 # Infraestrutura de Rede e Sistemas — Projeto Escola
 
 Projeto prático desenvolvido no âmbito do CET Nível 5 em Gestão de Redes e Sistemas, simulando a infraestrutura de uma escola de tecnologia com 600 m² (30 m × 20 m).
