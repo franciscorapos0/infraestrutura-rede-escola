@@ -1,0 +1,163 @@
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname SW-ACESSO-02
+!
+enable secret <REDACTED>
+!
+!
+!
+ip ssh version 2
+ip ssh time-out 60
+no ip domain-lookup
+ip domain-name escola.local
+!
+username admin secret <REDACTED>
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 20
+ switchport mode access
+!
+interface FastEthernet0/2
+ switchport access vlan 20
+ switchport mode access
+!
+interface FastEthernet0/3
+ switchport access vlan 20
+ switchport mode access
+!
+interface FastEthernet0/4
+ switchport access vlan 20
+ switchport mode access
+!
+interface FastEthernet0/5
+ switchport access vlan 20
+ switchport mode access
+ switchport voice vlan 40
+!
+interface FastEthernet0/6
+ switchport access vlan 20
+ switchport mode access
+ switchport voice vlan 40
+!
+interface FastEthernet0/7
+ switchport access vlan 30
+ switchport mode access
+!
+interface FastEthernet0/8
+ switchport access vlan 30
+ switchport mode access
+!
+interface FastEthernet0/9
+ switchport access vlan 30
+ switchport mode access
+!
+interface FastEthernet0/10
+ switchport access vlan 30
+ switchport mode access
+!
+interface FastEthernet0/11
+ switchport access vlan 30
+ switchport mode access
+!
+interface FastEthernet0/12
+ switchport access vlan 20
+ switchport mode access
+!
+interface FastEthernet0/13
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/14
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/15
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/16
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/17
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/18
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/19
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/20
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/21
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/22
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/23
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface FastEthernet0/24
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface GigabitEthernet0/1
+ description Trunk_para_SW-CORE-01
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,50,99
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ description Desativada_Nao_Utilizada
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ description Gestao_SSH
+ ip address 192.168.99.3 255.255.255.0
+!
+ip default-gateway 192.168.99.1
+!
+banner motd #AVISO: Acesso restrito a administradores autorizados.#
+!
+!
+!
+line con 0
+ logging synchronous
+ login local
+!
+line vty 0 4
+ logging synchronous
+ login local
+ transport input ssh
+line vty 5 15
+ logging synchronous
+ login local
+ transport input ssh
+!
+!
+!
+!
+end
